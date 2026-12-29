@@ -142,6 +142,27 @@ powershell -ExecutionPolicy Bypass -File driver\GhostMttVDD\install_driver.ps1
 
 ---
 
+## FAQ
+
+### Can you force Windows DWM (`dwm.exe`) onto an NVIDIA RTX or AMD dGPU on a MUX-less laptop?
+Windows Graphics Settings and NVIDIA Control Panel cannot move `dwm.exe` off displays physically wired to your integrated GPU. Ghost Display works around MUX-less Optimus / Switchable Graphics wiring by creating a discrete-GPU-backed virtual display (`MttVDD + GhostIddExport`), compositing the entire Windows 11 desktop on your dedicated GPU, and mirroring the finished frames onto your physical screen(s) at native refresh rates up to 144+ Hz.
+
+### How do I fix high Intel UHD Graphics DWM 3D usage and Acrylic/Mica stutter on hybrid laptops?
+On hybrid laptops driving high-refresh panels, dual monitors, Acrylic/Mica glass blur, or animated wallpapers, `dwm.exe` can peg Intel UHD 3D utilization (`22.1%` DWM / `58.8%` total iGPU 3D in baseline testing) and cause desktop hitching. Engaging Ghost Mode shifts desktop compositing onto the discrete GPU, cutting Intel iGPU DWM 3D load to **`1.4% – 2.0%`** and total iGPU load to **`1.8% – 2.4%`**.
+
+### Does Ghost Display add latency, reduce gaming FPS, or require Test Signing / disabling Secure Boot?
+- **Latency:** Zero-copy keyed-mutex DXGI shared textures keep GPU blit latency at **`0.22 – 0.40 ms`** (`0` lost frames sustained at `144 Hz` and `60 Hz`).
+- **Gaming & Battery:** Built-in auto-pause disengages Ghost Mode automatically for fullscreen games (with customizable exclusions) and when running on battery power.
+- **Secure Boot:** Because `MttVDD` is a user-mode **UMDF v2** driver rather than a kernel `.sys` driver, `install_driver.ps1` generates and trusts a machine-local signing certificate cleanly with **Secure Boot enabled** and **no Test Signing Mode**.
+
+### How does Ghost Display reduce `dwm.exe` Shared GPU Memory and RAM bloat on 8 GB – 16 GB laptops?
+Ghost Display's own working set stays at **`51.6 – 55.8 MB`**, while the optional, reversible **Boost** tab removes restrictive kernel Memory Management registry caps, enables Windows Memory Compression (ZRAM) + Page Combining, watches `dwm.exe` Shared GPU allocations (`1,077–1,497 MB → 606.5 MB`), and pauses idle bloatware services without adding extra dGPU VRAM usage.
+
+### Is it safe and completely reversible?
+Yes. Out-of-process `GhostDisplay.Watchdog.exe` monitors heartbeats and automatically restores your physical monitor topology if the app ever crashes, a **Reset Display** button sits in the title bar, every OS/service/GPU tweak writes a JSON backup in `%LOCALAPPDATA%\GhostDisplay\` with 1-click **Restore** buttons, and the Windows uninstaller / `uninstall_driver.ps1` removes the virtual adapter and local certificate cleanly.
+
+---
+
 ## Credits & License
 
 - Built by **Vxiom** — released under the [MIT License](LICENSE).
