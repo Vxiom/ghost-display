@@ -1,0 +1,3 @@
+LIBRARY GhostIddExport
+EXPORTS
+    GhostIdd_OnFrame

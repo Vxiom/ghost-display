@@ -1,0 +1,126 @@
+<Window x:Class="GhostDisplay.App.Views.ExclusionsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="Fullscreen Game Exclusions"
+        Width="400"
+        Height="440"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Background="Transparent"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="Grayscale"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome GlassFrameThickness="-1" CaptionHeight="40" ResizeBorderThickness="0" UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+
+    <Border x:Name="RootSurface"
+            CornerRadius="8"
+            BorderBrush="{StaticResource GlassBevelBorderBrush}"
+            BorderThickness="1">
+        <Grid Margin="18,12,18,16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Grid Grid.Row="0">
+                <TextBlock Text="Games to Pause For"
+                           FontSize="13.5"
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center"
+                           Foreground="{StaticResource TextPrimaryBrush}" />
+                <Button HorizontalAlignment="Right"
+                        Style="{StaticResource CaptionButtonStyle}"
+                        shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                        Click="OnCloseClick"
+                        Content="×"
+                        FontSize="15" />
+            </Grid>
+
+            <TextBlock Grid.Row="1"
+                       Margin="0,6,0,12"
+                       TextWrapping="Wrap"
+                       FontSize="12"
+                       Foreground="{StaticResource TextSecondaryBrush}"
+                       Text="Ghost Mode pauses automatically when any of these games runs fullscreen." />
+
+            <!-- Add Input -->
+            <Grid Grid.Row="2" Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0"
+                        Background="#12FFFFFF"
+                        BorderBrush="#24FFFFFF"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="10,6"
+                        Margin="0,0,8,0">
+                    <TextBox x:Name="ProcessInput"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             Foreground="{StaticResource TextPrimaryBrush}"
+                             CaretBrush="{StaticResource AccentSapphireBrush}"
+                             FontSize="12.5"
+                             KeyDown="OnInputKeyDown" />
+                </Border>
+                <Button Grid.Column="1"
+                        Style="{StaticResource PrimaryGlassButtonStyle}"
+                        Padding="14,7"
+                        Content="Add"
+                        Click="OnAddClick" />
+            </Grid>
+
+            <!-- Process List -->
+            <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="ProcessList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border CornerRadius="8" Padding="10,7" Margin="0,1">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Background" Value="Transparent" />
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="{StaticResource RowHoverBrush}" />
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <Grid>
+                                    <TextBlock Text="{Binding}"
+                                               VerticalAlignment="Center"
+                                               FontSize="12.5"
+                                               Foreground="{StaticResource TextPrimaryBrush}" />
+                                    <Button HorizontalAlignment="Right"
+                                            Style="{StaticResource QuietTextButtonStyle}"
+                                            Content="Remove"
+                                            Tag="{Binding}"
+                                            Click="OnRemoveClick" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <Button Grid.Row="4"
+                    Margin="0,12,0,0"
+                    HorizontalAlignment="Right"
+                    Style="{StaticResource SubtleGlassButtonStyle}"
+                    Content="Done"
+                    Click="OnCloseClick" />
+        </Grid>
+    </Border>
+</Window>

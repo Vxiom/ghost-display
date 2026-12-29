@@ -1,0 +1,23 @@
+# Build outputs
+**/bin/
+**/obj/
+.vs/
+TestResults/
+dist/
+
+# Vendor binaries (large upstream installer archives; patched driver lives in driver/GhostMttVDD)
+vendor/
+
+# IDE & OS clutter
+*.user
+*.suo
+*.pdb
+*.log
+*.bak
+*.PNF
+*.cat
+*.pfx
+*.cer
+*.lnk
+.DS_Store
+Thumbs.db

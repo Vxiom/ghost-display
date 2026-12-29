@@ -1,0 +1,95 @@
+<Window x:Class="GhostDisplay.App.Views.ConfirmOverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="Confirm Ghost Mode"
+        Width="420"
+        Height="142"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Background="Transparent"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="Grayscale"
+        Topmost="True"
+        ShowInTaskbar="False">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome GlassFrameThickness="-1" CaptionHeight="28" ResizeBorderThickness="0" UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+
+    <Border x:Name="RootSurface"
+            CornerRadius="8"
+            BorderBrush="{StaticResource GlassBevelBorderBrush}"
+            BorderThickness="1"
+            ClipToBounds="True">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="3" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="18,14,18,12">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0"
+                           Text="Keep Ghost Mode?"
+                           FontSize="14.5"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource TextPrimaryBrush}" />
+
+                <TextBlock x:Name="CountdownText"
+                           Grid.Row="1"
+                           Margin="0,3,0,0"
+                           FontSize="12"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           Text="Make sure your screen looks clear — switching back in 15s" />
+
+                <Grid Grid.Row="2" Margin="0,12,0,0" VerticalAlignment="Bottom">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <CheckBox x:Name="DontAskAgainCheck"
+                              Grid.Column="0"
+                              VerticalAlignment="Center"
+                              Foreground="{StaticResource TextMutedBrush}"
+                              FontSize="11.5"
+                              Content="Don't ask again"
+                              Cursor="Hand" />
+
+                    <Button x:Name="RevertButton"
+                            Grid.Column="1"
+                            Style="{StaticResource SubtleGlassButtonStyle}"
+                            Margin="8,0,8,0"
+                            Content="Switch Back"
+                            IsCancel="True"
+                            Click="OnRevertClick" />
+
+                    <Button x:Name="KeepButton"
+                            Grid.Column="2"
+                            Style="{StaticResource PrimaryGlassButtonStyle}"
+                            Padding="14,7"
+                            Content="Keep It"
+                            IsDefault="True"
+                            Click="OnKeepClick" />
+                </Grid>
+            </Grid>
+
+            <!-- Edge-Embedded Gradient Countdown Hairline -->
+            <Border Grid.Row="1" Background="#16FFFFFF">
+                <Border x:Name="ProgressFill"
+                        HorizontalAlignment="Left"
+                        Width="420"
+                        Background="{StaticResource HairlineProgressBrush}" />
+            </Border>
+        </Grid>
+    </Border>
+</Window>

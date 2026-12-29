@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.26100.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <WindowsSdkPackageVersion>10.0.26100.44</WindowsSdkPackageVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>GhostDisplay.App</AssemblyName>
+    <ApplicationIcon>Assets\GhostDisplay.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="9" />
+    <RuntimeHostConfigurationOption Include="System.GC.RetainVM" Value="false" />
+    <RuntimeHostConfigurationOption Include="System.GC.Server" Value="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\GhostDisplay.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GhostDisplay.Core\GhostDisplay.Core.csproj" />
+    <ProjectReference Include="..\GhostDisplay.Watchdog\GhostDisplay.Watchdog.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <Target Name="CopyWatchdogOutput" AfterTargets="Build">
+    <PropertyGroup>
+      <WatchdogBinDir>..\GhostDisplay.Watchdog\bin\$(Configuration)\$(TargetFramework)\</WatchdogBinDir>
+    </PropertyGroup>
+    <ItemGroup>
+      <WatchdogFiles Include="$(WatchdogBinDir)GhostDisplay.Watchdog.exe" />
+      <WatchdogFiles Include="$(WatchdogBinDir)GhostDisplay.Watchdog.dll" />
+      <WatchdogFiles Include="$(WatchdogBinDir)GhostDisplay.Watchdog.deps.json" />
+      <WatchdogFiles Include="$(WatchdogBinDir)GhostDisplay.Watchdog.runtimeconfig.json" />
+    </ItemGroup>
+    <Copy SourceFiles="@(WatchdogFiles)" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
